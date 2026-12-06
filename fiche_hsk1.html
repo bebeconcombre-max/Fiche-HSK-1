@@ -99,10 +99,7 @@
     transition: all 0.2s;
   }
   .btn:hover { background: #e2e8f0; }
-  .btn.active {
-    background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 6px, #fecaca 6px, #fecaca 12px) !important;
-    font-weight: 700;
-  }
+  .btn.active,
   .story-btn.active {
     background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 6px, #fecaca 6px, #fecaca 12px) !important;
     font-weight: 700;
@@ -149,23 +146,16 @@
     font-size: 1.05rem;
   }
 
-  .cat-pronoun .cat-examples-box { background: var(--pronoun-bg); border-color: #bfdbfe; color: #1e3a8a; }
-  .cat-pronoun .cat-examples-box h3 { color: var(--pronoun); }
+  /* Palette par catégorie : chaque .cat-* déclare ses variables une seule fois */
+  .cat-pronoun { --cat: var(--pronoun); --cat-bg: var(--pronoun-bg); --cat-border: #bfdbfe; --cat-dark: #1e3a8a; }
+  .cat-number  { --cat: var(--number);  --cat-bg: var(--number-bg);  --cat-border: #a7f3d0; --cat-dark: #064e3b; }
+  .cat-adverb  { --cat: var(--adverb);  --cat-bg: var(--adverb-bg);  --cat-border: #ddd6fe; --cat-dark: #4c1d95; }
+  .cat-noun    { --cat: var(--noun);    --cat-bg: var(--noun-bg);    --cat-border: #bae6fd; --cat-dark: #0c4a6e; }
+  .cat-verb    { --cat: var(--verb);    --cat-bg: var(--verb-bg);    --cat-border: #fed7aa; --cat-dark: #7c2d12; }
+  .cat-adj     { --cat: var(--adj);     --cat-bg: var(--adj-bg);     --cat-border: #fbcfe8; --cat-dark: #831843; }
 
-  .cat-number .cat-examples-box { background: var(--number-bg); border-color: #a7f3d0; color: #064e3b; }
-  .cat-number .cat-examples-box h3 { color: var(--number); }
-
-  .cat-adverb .cat-examples-box { background: var(--adverb-bg); border-color: #ddd6fe; color: #4c1d95; }
-  .cat-adverb .cat-examples-box h3 { color: var(--adverb); }
-
-  .cat-noun .cat-examples-box { background: var(--noun-bg); border-color: #bae6fd; color: #0c4a6e; }
-  .cat-noun .cat-examples-box h3 { color: var(--noun); }
-
-  .cat-verb .cat-examples-box { background: var(--verb-bg); border-color: #fed7aa; color: #7c2d12; }
-  .cat-verb .cat-examples-box h3 { color: var(--verb); }
-
-  .cat-adj .cat-examples-box { background: var(--adj-bg); border-color: #fbcfe8; color: #831843; }
-  .cat-adj .cat-examples-box h3 { color: var(--adj); }
+  .cat-examples-box { background: var(--cat-bg); border-color: var(--cat-border); color: var(--cat-dark); }
+  .cat-examples-box h3 { color: var(--cat); }
 
   .story-hsk2-inline {
     background: #eff6ff;
@@ -265,6 +255,8 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--border);
+    background: var(--cat-bg);
+    color: var(--cat);
   }
 
   .category-header h2 {
@@ -279,6 +271,8 @@
     padding: 0.2rem 0.6rem;
     border-radius: 999px;
     font-weight: 700;
+    background: var(--cat);
+    color: white;
   }
 
   .logic-note {
@@ -310,6 +304,7 @@
 
   .word-card {
     border: 1.5px solid var(--border);
+    border-top: 3px solid var(--cat);
     border-radius: 10px;
     padding: 0.85rem;
     background: white;
@@ -388,36 +383,15 @@
     color: #334155;
   }
 
-  /* Active Recall Blur Mode */
-  body.hide-pinyin .pinyin { filter: blur(5px); user-select: none; cursor: pointer; }
-  body.hide-pinyin .pinyin:hover { filter: none; }
-  body.hide-meaning .meaning, body.hide-meaning .meaning-en, body.hide-meaning .mnemonic { filter: blur(5px); user-select: none; cursor: pointer; }
-  body.hide-meaning .meaning:hover, body.hide-meaning .meaning-en:hover, body.hide-meaning .mnemonic:hover { filter: none; }
-
-  /* Category Color Accents */
-  .cat-pronoun .category-header { background: var(--pronoun-bg); color: var(--pronoun); }
-  .cat-pronoun .badge-count { background: var(--pronoun); color: white; }
-  .cat-pronoun .word-card { border-top: 3px solid var(--pronoun); }
-
-  .cat-number .category-header { background: var(--number-bg); color: var(--number); }
-  .cat-number .badge-count { background: var(--number); color: white; }
-  .cat-number .word-card { border-top: 3px solid var(--number); }
-
-  .cat-adverb .category-header { background: var(--adverb-bg); color: var(--adverb); }
-  .cat-adverb .badge-count { background: var(--adverb); color: white; }
-  .cat-adverb .word-card { border-top: 3px solid var(--adverb); }
-
-  .cat-noun .category-header { background: var(--noun-bg); color: var(--noun); }
-  .cat-noun .badge-count { background: var(--noun); color: white; }
-  .cat-noun .word-card { border-top: 3px solid var(--noun); }
-
-  .cat-verb .category-header { background: var(--verb-bg); color: var(--verb); }
-  .cat-verb .badge-count { background: var(--verb); color: white; }
-  .cat-verb .word-card { border-top: 3px solid var(--verb); }
-
-  .cat-adj .category-header { background: var(--adj-bg); color: var(--adj); }
-  .cat-adj .badge-count { background: var(--adj); color: white; }
-  .cat-adj .word-card { border-top: 3px solid var(--adj); }
+  /* Active Recall Blur Mode (pinyin/masques de la fiche + flous de l'histoire) */
+  body.hide-pinyin .pinyin,
+  body.hide-meaning .meaning, body.hide-meaning .meaning-en, body.hide-meaning .mnemonic,
+  .story-section.blur-story-py .story-py,
+  .story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
+  body.hide-pinyin .pinyin:hover,
+  body.hide-meaning .meaning:hover, body.hide-meaning .meaning-en:hover, body.hide-meaning .mnemonic:hover,
+  .story-section.blur-story-py .story-py:hover,
+  .story-section.blur-story-fr .story-fr:hover { filter: none; }
 
   /* Progress bar */
   .progress-wrap {
@@ -1235,8 +1209,17 @@
 
 <script>
 const HSK_WORDS_COUNT = 150;
+const STORAGE_KEY = 'hsk1_learned';
 const STROKE_CANVAS_SIZE = 172;
 const TIAN_ZIGE_SIZE = 176;
+
+const el = (id) => document.getElementById(id);
+const svgEl = (tag, attrs = {}) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const categories = [
   {
@@ -1714,7 +1697,13 @@ const categories = [
   }
 ];
 
-let learnedSet = new Set(JSON.parse(localStorage.getItem('hsk1_learned') || '[]'));
+let learnedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+let storyLexiconReady = false;
+let currentStatusTab = 'all';
+let currentWriter = null;
+let currentCharData = null;
+let currentStepIndex = 0;
+let lastFocusedElement = null;
 
 
 function detectTone(syllable) {
@@ -1805,25 +1794,21 @@ function splitPinyinSyllables(pyClean) {
 
 function formatHanziWithTones(zh, py) {
   const syllables = splitPinyinSyllables(py);
-  const chars = Array.from(zh);
   let sylIdx = 0;
-  return chars.map(ch => {
-    if (/[\u4e00-\u9fff]/.test(ch)) {
-      if (ch === '儿' && sylIdx > 0 && syllables[sylIdx - 1] && syllables[sylIdx - 1].endsWith('r')) {
-        const t = detectTone(syllables[sylIdx - 1]);
-        return `<span class="tone-char vocab-char tone-${t}" title="Cliquer pour voir le tracé et l'étymologie" data-char="${ch}">${ch}</span>`;
-      }
-      const syl = syllables[sylIdx] || syllables[syllables.length - 1] || '';
-      sylIdx++;
-      const tone = detectTone(syl);
-      return `<span class="tone-char vocab-char tone-${tone}" title="Cliquer pour voir le tracé et l'étymologie" data-char="${ch}">${ch}</span>`;
+  const toneSpan = (ch, tone) => `<span class="tone-char vocab-char tone-${tone}" title="Cliquer pour voir le tracé et l'étymologie" data-char="${ch}">${ch}</span>`;
+  return Array.from(zh).map(ch => {
+    if (!/[\u4e00-\u9fff]/.test(ch)) return ch;
+    if (ch === '儿' && sylIdx > 0 && syllables[sylIdx - 1]?.endsWith('r')) {
+      return toneSpan(ch, detectTone(syllables[sylIdx - 1]));
     }
-    return ch;
+    const syl = syllables[sylIdx] || syllables[syllables.length - 1] || '';
+    sylIdx++;
+    return toneSpan(ch, detectTone(syl));
   }).join('');
 }
 
 function renderVocabulary() {
-  const container = document.getElementById('vocabularyContainer');
+  const container = el('vocabularyContainer');
   const containerFrag = document.createDocumentFragment();
 
   categories.forEach(cat => {
@@ -1905,41 +1890,33 @@ function renderVocabulary() {
   if (storyLexiconReady) tokenizeElements('.tokenize-zh');
 }
 
-function escAttr(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function hidePopover() {
+  const pop = el('wordPopover');
+  if (pop) pop.style.display = 'none';
 }
-
-let storyLexiconReady = false;
-let currentStatusTab = 'all';
 
 function setStatusTab(tab) {
   currentStatusTab = tab;
-  document.getElementById('tabAllWords').classList.toggle('active', tab === 'all');
-  document.getElementById('tabUnlearnedWords').classList.toggle('active', tab === 'unlearned');
+  el('tabAllWords').classList.toggle('active', tab === 'all');
+  el('tabUnlearnedWords').classList.toggle('active', tab === 'unlearned');
 
-  // L'histoire de synthèse est masquée en mode « À réviser » (simple display:none : le DOM n'est pas touché,
+  // L'histoire est masquée en mode « À réviser » (display:none : le DOM n'est pas touché,
   // donc ses mots restent cliquables au retour sur « Tous »)
-  const story = document.getElementById('storySection');
+  const story = el('storySection');
   if (story) story.style.display = (tab === 'unlearned') ? 'none' : '';
-  const pop = document.getElementById('wordPopover');
-  if (pop) pop.style.display = 'none';
-  document.querySelectorAll('.story-word.active-word').forEach(el => el.classList.remove('active-word'));
+  hidePopover();
+  document.querySelectorAll('.story-word.active-word').forEach(s => s.classList.remove('active-word'));
 
   filterWords();
 }
 
 function toggleLearned(num, checked) {
-  if (checked) {
-    learnedSet.add(num);
-    document.getElementById(`card-${num}`).classList.add('learned');
-  } else {
-    learnedSet.delete(num);
-    document.getElementById(`card-${num}`).classList.remove('learned');
-  }
-  localStorage.setItem('hsk1_learned', JSON.stringify([...learnedSet]));
+  learnedSet[checked ? 'add' : 'delete'](num);
+  el(`card-${num}`).classList.toggle('learned', checked);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet]));
   updateProgress();
 
-  // Pas de re-render complet (c'était la cause du bug : les phrases d'exemple perdaient leurs mots cliquables).
+  // Pas de re-render complet (sinon les phrases d'exemple perdaient leurs mots cliquables) :
   // filterWords() suffit à masquer/afficher cartes et sous-parties.
   filterWords();
 }
@@ -1948,58 +1925,46 @@ function updateProgress() {
   const count = learnedSet.size;
   const remaining = HSK_WORDS_COUNT - count;
   const pct = Math.round((count / HSK_WORDS_COUNT) * 100);
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressText').textContent = `Progression : ${count} / ${HSK_WORDS_COUNT} mots maîtrisés (${pct}%)`;
-  const badge = document.getElementById('unlearnedCountBadge');
+  el('progressBar').style.width = pct + '%';
+  el('progressText').textContent = `Progression : ${count} / ${HSK_WORDS_COUNT} mots maîtrisés (${pct}%)`;
+  const badge = el('unlearnedCountBadge');
   if (badge) badge.textContent = remaining;
 }
 
 function resetProgress() {
   if (confirm("Réinitialiser toutes vos cases cochées ?")) {
     learnedSet.clear();
-    localStorage.removeItem('hsk1_learned');
+    localStorage.removeItem(STORAGE_KEY);
     renderVocabulary();
     filterWords();
   }
 }
 
-function toggleMode(className, btn) {
-  document.body.classList.toggle(className);
-  btn.classList.toggle('active');
-  const isActive = btn.classList.contains('active');
-  if (btn.id === 'btnHidePinyin') {
-    btn.innerHTML = isActive ? '🔇 Pinyin' : '👂 Pinyin';
-  } else if (btn.id === 'btnHideMeaning') {
-    btn.innerHTML = isActive ? '📕 Traduction' : '📖 Traduction';
-  }
-}
+const BLUR_LABELS = {
+  'hide-pinyin':    { on: '🔇 Pinyin',    off: '👂 Pinyin' },
+  'hide-meaning':   { on: '📕 Traduction', off: '📖 Traduction' },
+  'blur-story-py':  { on: '🔇 Pinyin',    off: '👂 Pinyin' },
+  'blur-story-fr':  { on: '📕 Traduction', off: '📖 Traduction' }
+};
 
-function toggleStoryBlur(className, btn) {
-  const sec = document.getElementById('storySection');
-  sec.classList.toggle(className);
+function toggleBlur(scopeEl, className, btn) {
+  scopeEl.classList.toggle(className);
   btn.classList.toggle('active');
-  const isActive = btn.classList.contains('active');
-  if (className === 'blur-story-py') {
-    btn.innerHTML = isActive ? '🔇 Pinyin' : '👂 Pinyin';
-  } else if (className === 'blur-story-fr') {
-    btn.innerHTML = isActive ? '📕 Traduction' : '📖 Traduction';
-  }
+  const labels = BLUR_LABELS[className];
+  btn.innerHTML = btn.classList.contains('active') ? labels.on : labels.off;
 }
 
 function filterWords() {
-  const query = document.getElementById('searchInput').value.toLowerCase().trim();
-  const selectedCat = document.getElementById('catFilter').value;
+  const query = el('searchInput').value.toLowerCase().trim();
+  const selectedCat = el('catFilter').value;
   let totalVisibleCards = 0;
 
   // Pendant une recherche : on masque les schémas 1-3 et l'histoire de synthèse
-  const schemas = document.getElementById('schemasGrid');
+  const schemas = el('schemasGrid');
   if (schemas) schemas.style.display = query ? 'none' : '';
-  const storySec = document.getElementById('storySection');
+  const storySec = el('storySection');
   if (storySec) storySec.style.display = (query || currentStatusTab === 'unlearned') ? 'none' : '';
-  if (query) {
-    const pop = document.getElementById('wordPopover');
-    if (pop) pop.style.display = 'none';
-  }
+  if (query) hidePopover();
 
   document.querySelectorAll('.category-section').forEach(sec => {
     const catMatch = (selectedCat === 'all' || sec.dataset.cat === selectedCat);
@@ -2057,7 +2022,7 @@ function filterWords() {
     sec.style.display = visibleCardsInSec > 0 ? 'block' : 'none';
   });
 
-  const emptyMsg = document.getElementById('emptyUnlearnedMsg');
+  const emptyMsg = el('emptyUnlearnedMsg');
   if (emptyMsg) {
     emptyMsg.style.display = (currentStatusTab === 'unlearned' && totalVisibleCards === 0 && !query) ? 'block' : 'none';
   }
@@ -2313,8 +2278,15 @@ function tokenizeStory() {
   storyLexiconReady = true;
 
   // Écouteurs installés UNE seule fois (délégation sur document : valables pour les éléments recréés)
-  const popover = document.getElementById('wordPopover');
+  const popover = el('wordPopover');
   let activeSpan = null;
+  const closePopover = () => {
+    popover.style.display = 'none';
+    if (activeSpan) {
+      activeSpan.classList.remove('active-word');
+      activeSpan = null;
+    }
+  };
 
   document.addEventListener('click', (e) => {
     const target = e.target.closest('.story-word');
@@ -2334,10 +2306,10 @@ function tokenizeStory() {
       activeSpan = target;
       target.classList.add('active-word');
 
-      document.getElementById('popZh').textContent = word;
-      document.getElementById('popPy').textContent = info.py;
-      document.getElementById('popFr').textContent = info.fr;
-      document.getElementById('popTag').textContent = info.tag;
+      el('popZh').textContent = word;
+      el('popPy').textContent = info.py;
+      el('popFr').textContent = info.fr;
+      el('popTag').textContent = info.tag;
 
       popover.style.display = 'block';
       const rect = target.getBoundingClientRect();
@@ -2354,22 +2326,12 @@ function tokenizeStory() {
       popover.style.left = left + 'px';
       popover.style.top = top + 'px';
     } else if (!e.target.closest('.word-popover')) {
-      popover.style.display = 'none';
-      if (activeSpan) {
-        activeSpan.classList.remove('active-word');
-        activeSpan = null;
-      }
+      closePopover();
     }
   });
 
   window.addEventListener('scroll', () => {
-    if (popover.style.display === 'block') {
-      popover.style.display = 'none';
-      if (activeSpan) {
-        activeSpan.classList.remove('active-word');
-        activeSpan = null;
-      }
-    }
+    if (popover.style.display === 'block') closePopover();
   }, { passive: true });
 }
 
@@ -2386,10 +2348,6 @@ let hanziWriterLoaded = false;
   document.head.appendChild(s);
 })();
 
-let currentWriter = null;
-let currentCharData = null;
-let currentStepIndex = 0;
-
 const toneInfoMap = {
   1: { label: "1er ton (ā) — Haut & Plat", curve: "━━━━━ (Voix haute, stable et prolongée)", color: "#2563eb" },
   2: { label: "2e ton (á) — Montant", curve: "╱ (Monte comme une question « Hein ? »)", color: "#059669" },
@@ -2399,32 +2357,24 @@ const toneInfoMap = {
 };
 
 function getWordsUsingChar(ch) {
-  const matches = [];
-  categories.forEach(cat => {
-    cat.subgroups.forEach(sg => {
-      sg.words.forEach(w => {
-        if (w.zh.includes(ch)) {
-          matches.push(`<strong>${w.zh}</strong> (${w.py} : ${w.fr})`);
-        }
-      });
-    });
-  });
+  const matches = categories
+    .flatMap(cat => cat.subgroups)
+    .flatMap(sg => sg.words)
+    .filter(w => w.zh.includes(ch))
+    .map(w => `<strong>${w.zh}</strong> (${w.py} : ${w.fr})`);
   return matches.slice(0, 4).join(' • ');
 }
 
 function renderCalligraphicTianZige(ch) {
-  const box = document.getElementById('tianZigeBox');
-  const counter = document.getElementById('strokeCounter');
+  const box = el('tianZigeBox');
+  const counter = el('strokeCounter');
   box.innerHTML = '';
   currentWriter = null;
   currentCharData = null;
   currentStepIndex = 0;
 
-  const gridSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   const mid = TIAN_ZIGE_SIZE / 2;
-  gridSvg.setAttribute('viewBox', `0 0 ${TIAN_ZIGE_SIZE} ${TIAN_ZIGE_SIZE}`);
-  gridSvg.setAttribute('width', String(STROKE_CANVAS_SIZE));
-  gridSvg.setAttribute('height', String(STROKE_CANVAS_SIZE));
+  const gridSvg = svgEl('svg', { viewBox: `0 0 ${TIAN_ZIGE_SIZE} ${TIAN_ZIGE_SIZE}`, width: STROKE_CANVAS_SIZE, height: STROKE_CANVAS_SIZE });
   gridSvg.style.position = 'absolute';
   gridSvg.style.inset = '0';
   gridSvg.style.pointerEvents = 'none';
@@ -2478,7 +2428,7 @@ function renderFallbackCalligraphy(targetDiv, counter, ch) {
 function replayStrokes() {
   if (currentWriter && currentCharData) {
     currentStepIndex = currentCharData.strokes.length;
-    document.getElementById('strokeCounter').textContent = `Animation complète (${currentCharData.strokes.length} traits)`;
+    el('strokeCounter').textContent = `Animation complète (${currentCharData.strokes.length} traits)`;
     currentWriter.animateCharacter();
   }
 }
@@ -2486,64 +2436,34 @@ function replayStrokes() {
 function stepStroke() {
   if (!currentCharData) return;
   const total = currentCharData.strokes.length;
-  if (currentStepIndex >= total) {
-    currentStepIndex = 1;
-  } else {
-    currentStepIndex++;
-  }
-  const targetDiv = document.getElementById('hanziWriterTarget');
+  currentStepIndex = (currentStepIndex >= total) ? 1 : currentStepIndex + 1;
+
+  const targetDiv = el('hanziWriterTarget');
   targetDiv.innerHTML = '';
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 1024 1024');
-  svg.setAttribute('width', String(STROKE_CANVAS_SIZE));
-  svg.setAttribute('height', String(STROKE_CANVAS_SIZE));
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', 'scale(1, -1) translate(0, -900)');
+  const svg = svgEl('svg', { viewBox: '0 0 1024 1024', width: STROKE_CANVAS_SIZE, height: STROKE_CANVAS_SIZE });
+  const g = svgEl('g', { transform: 'scale(1, -1) translate(0, -900)' });
 
-  currentCharData.strokes.forEach(d => {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', d);
-    p.setAttribute('fill', '#e2e8f0');
-    g.appendChild(p);
-  });
-
+  currentCharData.strokes.forEach(d => g.appendChild(svgEl('path', { d, fill: '#e2e8f0' })));
   for (let i = 0; i < currentStepIndex; i++) {
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', currentCharData.strokes[i]);
-    p.setAttribute('fill', i === currentStepIndex - 1 ? '#dc2626' : '#0f172a');
-    g.appendChild(p);
+    g.appendChild(svgEl('path', { d: currentCharData.strokes[i], fill: i === currentStepIndex - 1 ? '#dc2626' : '#0f172a' }));
   }
   svg.appendChild(g);
 
   for (let i = 0; i < currentStepIndex; i++) {
     const med = currentCharData.medians[i];
-    if (med && med.length > 0) {
-      const [mx, my] = med[0];
-      const sy = 900 - my;
-      const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      badge.setAttribute('cx', mx);
-      badge.setAttribute('cy', sy);
-      badge.setAttribute('r', '44');
-      badge.setAttribute('fill', i === currentStepIndex - 1 ? '#dc2626' : '#2563eb');
-      svg.appendChild(badge);
-
-      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      txt.setAttribute('x', mx);
-      txt.setAttribute('y', sy + 16);
-      txt.setAttribute('font-size', '46');
-      txt.setAttribute('font-weight', 'bold');
-      txt.setAttribute('text-anchor', 'middle');
-      txt.setAttribute('fill', '#ffffff');
-      txt.textContent = String(i + 1);
-      svg.appendChild(txt);
-    }
+    if (!med || med.length === 0) continue;
+    const [mx, my] = med[0];
+    const sy = 900 - my;
+    const active = i === currentStepIndex - 1;
+    svg.appendChild(svgEl('circle', { cx: mx, cy: sy, r: '44', fill: active ? '#dc2626' : '#2563eb' }));
+    const txt = svgEl('text', { x: mx, y: sy + 16, 'font-size': '46', 'font-weight': 'bold', 'text-anchor': 'middle', fill: '#ffffff' });
+    txt.textContent = String(i + 1);
+    svg.appendChild(txt);
   }
 
   targetDiv.appendChild(svg);
-  document.getElementById('strokeCounter').textContent = `Trait ${currentStepIndex} / ${total} (rouge = trait actif)`;
+  el('strokeCounter').textContent = `Trait ${currentStepIndex} / ${total} (rouge = trait actif)`;
 }
-
-let lastFocusedElement = null;
 
 function openCharModal(ch) {
   try {
@@ -2555,7 +2475,6 @@ function openCharModal(ch) {
     const [py, toneNum, def, etym, mnemonic] = data;
     const toneMeta = toneInfoMap[toneNum] || toneInfoMap[1];
 
-    const el = (id) => document.getElementById(id);
     if (!el('charModalBackdrop') || !el('modalCharTitle')) {
       console.error('openCharModal : structure de la modale introuvable dans le DOM');
       return;
@@ -2583,7 +2502,7 @@ function openCharModal(ch) {
 }
 
 function closeCharModal() {
-  document.getElementById('charModalBackdrop').classList.remove('open');
+  el('charModalBackdrop').classList.remove('open');
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }
@@ -2591,20 +2510,20 @@ function closeCharModal() {
 }
 
 function bindEvents() {
-  document.getElementById('tabAllWords').addEventListener('click', () => setStatusTab('all'));
-  document.getElementById('tabUnlearnedWords').addEventListener('click', () => setStatusTab('unlearned'));
-  document.getElementById('searchInput').addEventListener('input', filterWords);
-  document.getElementById('catFilter').addEventListener('change', filterWords);
-  document.getElementById('btnHidePinyin').addEventListener('click', (e) => toggleMode('hide-pinyin', e.currentTarget));
-  document.getElementById('btnHideMeaning').addEventListener('click', (e) => toggleMode('hide-meaning', e.currentTarget));
-  document.getElementById('btnResetProgress').addEventListener('click', resetProgress);
-  document.getElementById('btnStoryPinyin').addEventListener('click', (e) => toggleStoryBlur('blur-story-py', e.currentTarget));
-  document.getElementById('btnStoryTranslation').addEventListener('click', (e) => toggleStoryBlur('blur-story-fr', e.currentTarget));
+  el('tabAllWords').addEventListener('click', () => setStatusTab('all'));
+  el('tabUnlearnedWords').addEventListener('click', () => setStatusTab('unlearned'));
+  el('searchInput').addEventListener('input', filterWords);
+  el('catFilter').addEventListener('change', filterWords);
+  el('btnHidePinyin').addEventListener('click', (e) => toggleBlur(document.body, 'hide-pinyin', e.currentTarget));
+  el('btnHideMeaning').addEventListener('click', (e) => toggleBlur(document.body, 'hide-meaning', e.currentTarget));
+  el('btnResetProgress').addEventListener('click', resetProgress);
+  el('btnStoryPinyin').addEventListener('click', (e) => toggleBlur(el('storySection'), 'blur-story-py', e.currentTarget));
+  el('btnStoryTranslation').addEventListener('click', (e) => toggleBlur(el('storySection'), 'blur-story-fr', e.currentTarget));
 
-  document.getElementById('charModalClose').addEventListener('click', closeCharModal);
-  document.getElementById('btnReplayStrokes').addEventListener('click', replayStrokes);
-  document.getElementById('btnStepStroke').addEventListener('click', stepStroke);
-  document.getElementById('charModalBackdrop').addEventListener('click', (e) => {
+  el('charModalClose').addEventListener('click', closeCharModal);
+  el('btnReplayStrokes').addEventListener('click', replayStrokes);
+  el('btnStepStroke').addEventListener('click', stepStroke);
+  el('charModalBackdrop').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeCharModal();
   });
 
@@ -2620,7 +2539,7 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
-    const backdrop = document.getElementById('charModalBackdrop');
+    const backdrop = el('charModalBackdrop');
     if (!backdrop.classList.contains('open')) return;
     if (e.key === 'Escape') {
       closeCharModal();
