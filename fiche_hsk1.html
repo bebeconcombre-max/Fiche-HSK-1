@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fiche de Révision Intelligente — HSK 1 (150 Mots Complets)</title>
 <style>
+  /* ============================================================
+     1. VARIABLES
+     ============================================================ */
   :root {
     --bg: #f8fafc;
     --card: #ffffff;
@@ -12,9 +15,6 @@
     --muted: #475569;
     --border: #e2e8f0;
     --primary: #dc2626;
-    --primary-light: #fef2f2;
-    --accent: #d97706;
-    --accent-light: #fffbeb;
     --pronoun: #2563eb;
     --pronoun-bg: #eff6ff;
     --number: #059669;
@@ -29,6 +29,9 @@
     --adj-bg: #fdf2f8;
   }
 
+  /* ============================================================
+     2. STRUCTURE (base, en-tête, barre d'outils, conteneur, progression)
+     ============================================================ */
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
@@ -39,7 +42,6 @@
     padding-bottom: 4rem;
   }
 
-  /* Header & Controls */
   header {
     background: linear-gradient(135deg, #991b1b 0%, #dc2626 55%, #b45309 100%);
     color: white;
@@ -52,13 +54,6 @@
     font-size: 1.9rem;
     margin-bottom: 0.4rem;
     letter-spacing: -0.02em;
-  }
-
-  header p {
-    opacity: 0.92;
-    font-size: 1rem;
-    max-width: 750px;
-    margin: 0 auto 1.2rem;
   }
 
   .toolbar {
@@ -76,6 +71,37 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
 
+  .container {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1.2rem;
+  }
+
+  .progress-wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: #fde047;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     3. COMPOSANTS
+     ============================================================ */
+
+  /* --- Boutons & recherche --- */
   .search-box {
     padding: 0.5rem 0.9rem;
     border: 1.5px solid var(--border);
@@ -105,48 +131,7 @@
     font-weight: 700;
   }
 
-  .container {
-    max-width: 1200px;
-    margin: 1.5rem auto;
-    padding: 0 1.2rem;
-  }
-
-
-  /* Example Boxes matching Category Colors */
-  .cat-examples-box {
-    margin: 1rem 1.4rem;
-    padding: 1rem 1.2rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-  }
-  .cat-examples-box h3 {
-    font-size: 1rem;
-    margin-bottom: 0.6rem;
-  }
-  .cat-examples-box ul {
-    list-style: none;
-    margin-left: 0.2rem;
-    font-size: 0.92rem;
-  }
-  .cat-examples-box li {
-    margin-bottom: 0.45rem;
-  }
-  .cat-examples-box li.ex-hit {
-    background: rgba(250, 204, 21, 0.38);
-    border-radius: 6px;
-    padding: 0.15rem 0.4rem;
-    margin-left: -0.4rem;
-  }
-  .ex-num-label {
-    font-weight: 700;
-    margin-right: 0.35rem;
-  }
-  .ex-zh-bold {
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-
-  /* Palette par catégorie : chaque .cat-* déclare ses variables une seule fois */
+  /* --- Palette par catégorie : chaque .cat-* déclare ses variables une seule fois --- */
   .cat-pronoun { --cat: var(--pronoun); --cat-bg: var(--pronoun-bg); --cat-border: #bfdbfe; --cat-dark: #1e3a8a; }
   .cat-number  { --cat: var(--number);  --cat-bg: var(--number-bg);  --cat-border: #a7f3d0; --cat-dark: #064e3b; }
   .cat-adverb  { --cat: var(--adverb);  --cat-bg: var(--adverb-bg);  --cat-border: #ddd6fe; --cat-dark: #4c1d95; }
@@ -154,61 +139,13 @@
   .cat-verb    { --cat: var(--verb);    --cat-bg: var(--verb-bg);    --cat-border: #fed7aa; --cat-dark: #7c2d12; }
   .cat-adj     { --cat: var(--adj);     --cat-bg: var(--adj-bg);     --cat-border: #fbcfe8; --cat-dark: #831843; }
 
-  .cat-examples-box { background: var(--cat-bg); border-color: var(--cat-border); color: var(--cat-dark); }
-  .cat-examples-box h3 { color: var(--cat); }
-
-  .story-hsk2-inline {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
-    padding: 0.65rem 0.9rem;
-    margin-bottom: 0.7rem;
-    font-size: 0.88rem;
-    color: #1e3a8a;
-  }
-  .story-hsk2-inline h4 {
-    font-size: 0.9rem;
-    color: #1e40af;
-    margin-bottom: 0.35rem;
-  }
-  .story-hsk2-inline ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.2rem;
-  }
-
-  /* Sub-part Help Cards & Example Sentences */
-  .help-card-box {
-    margin: 0.8rem 1.4rem;
-    padding: 0.8rem 1rem;
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    color: #78350f;
-  }
-  .help-card-box h5 {
-    color: #92400e;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-  }
-
-  /* Visual Schemas Section */
+  /* --- Schémas visuels & cartes mentales SVG --- */
   .schemas-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.2rem;
     margin-bottom: 2.2rem;
     align-items: stretch;
-  }
-
-  @media (max-width: 960px) {
-    .schemas-grid {
-      grid-template-columns: 1fr;
-    }
   }
 
   .schema-card {
@@ -239,7 +176,7 @@
     display: block;
   }
 
-  /* Category Sections */
+  /* --- Sections de catégories --- */
   .category-section {
     background: var(--card);
     border: 1px solid var(--border);
@@ -294,7 +231,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* Word Cards Grid */
+  /* --- Cartes de mots --- */
   .words-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -383,44 +320,69 @@
     color: #334155;
   }
 
-  /* Active Recall Blur Mode (pinyin/masques de la fiche + flous de l'histoire) */
-  body.hide-pinyin .pinyin,
-  body.hide-meaning .meaning, body.hide-meaning .meaning-en, body.hide-meaning .mnemonic,
-  .story-section.blur-story-py .story-py,
-  .story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
-  body.hide-pinyin .pinyin:hover,
-  body.hide-meaning .meaning:hover, body.hide-meaning .meaning-en:hover, body.hide-meaning .mnemonic:hover,
-  .story-section.blur-story-py .story-py:hover,
-  .story-section.blur-story-fr .story-fr:hover { filter: none; }
+  /* --- Phrases d'exemple assorties à la couleur de la catégorie --- */
+  .cat-examples-box {
+    margin: 1rem 1.4rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--cat-bg);
+    border-color: var(--cat-border);
+    color: var(--cat-dark);
+  }
+  .cat-examples-box h3 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    color: var(--cat);
+  }
+  .cat-examples-box ul {
+    list-style: none;
+    margin-left: 0.2rem;
+    font-size: 0.92rem;
+  }
+  .cat-examples-box li {
+    margin-bottom: 0.45rem;
+  }
+  .cat-examples-box li.ex-hit {
+    background: rgba(250, 204, 21, 0.38);
+    border-radius: 6px;
+    padding: 0.15rem 0.4rem;
+    margin-left: -0.4rem;
+  }
+  .ex-num-label {
+    font-weight: 700;
+    margin-right: 0.35rem;
+  }
+  .ex-zh-bold {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
 
-  /* Progress bar */
-  .progress-wrap {
-    max-width: 500px;
-    margin: 0 auto;
-    background: rgba(255,255,255,0.25);
-    border-radius: 999px;
-    height: 12px;
-    overflow: hidden;
+  /* --- Fiche d'aide HSK 2 (récits) --- */
+  .story-hsk2-inline {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+    color: #1e3a8a;
   }
-  .progress-bar {
-    height: 100%;
-    background: #fde047;
-    width: 0%;
-    transition: width 0.3s ease;
+  .story-hsk2-inline h4 {
+    font-size: 0.9rem;
+    color: #1e40af;
+    margin-bottom: 0.35rem;
   }
-  .progress-text {
-    font-size: 0.82rem;
-    margin-top: 0.35rem;
-    font-weight: 600;
-  }
-
-  @media print {
-    .toolbar, .check-learned { display: none !important; }
-    .word-card { break-inside: avoid; }
-    body { background: white; }
+  .story-hsk2-inline ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
   }
 
-  /* Story Section */
+  /* --- Histoire de synthèse --- */
   .story-section {
     background: var(--card);
     border: 2px solid #dc2626;
@@ -516,10 +478,8 @@
     padding-top: 0.45rem;
     transition: filter 0.2s;
   }
-  .story-section.blur-story-py .story-py { filter: blur(5px); user-select: none; cursor: pointer; }
-  .story-section.blur-story-py .story-py:hover { filter: none; }
-  .story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
-  .story-section.blur-story-fr .story-fr:hover { filter: none; }
+
+  /* --- Mini-quiz --- */
   .story-quiz {
     margin: 0 1.4rem 1.4rem;
     padding: 1rem 1.2rem;
@@ -550,8 +510,7 @@
   }
   .quiz-ans:hover { filter: none; }
 
-
-  /* Interactive Story Words (Click to see Pinyin & Translation) */
+  /* --- Mots cliquables de l'histoire (pinyin & traduction au clic) --- */
   .story-word {
     cursor: pointer;
     border-bottom: 1.5px dotted #94a3b8;
@@ -575,6 +534,8 @@
     color: #1e3a8a;
     border-bottom-color: #2563eb;
   }
+
+  /* --- Popover de mot (fixed) --- */
   .word-popover {
     position: fixed;
     z-index: 9999;
@@ -589,10 +550,6 @@
     pointer-events: auto;
     display: none;
     animation: popIn 0.14s ease-out;
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: translateY(4px) scale(0.97); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   .word-popover-header {
     display: flex;
@@ -628,8 +585,7 @@
     border-radius: 4px;
   }
 
-
-  /* Tone Highlighting behind Chinese Characters in Vocabulary Section */
+  /* --- Surlignage des tons dans le vocabulaire --- */
   .tone-char {
     display: inline-block;
     padding: 0 4px;
@@ -670,8 +626,7 @@
     font-weight: 700;
   }
 
-
-  /* Clickable individual characters in vocabulary cards */
+  /* --- Caractères cliquables des cartes de vocabulaire --- */
   .vocab-char {
     cursor: pointer;
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
@@ -694,7 +649,7 @@
     border-radius: 2px;
   }
 
-  /* Character Inspector Modal (Calligraphic Stroke Order + Etymology + Visual Mnemonic) */
+  /* --- Modale d'inspection d'un caractère (tracé calligraphique + étymologie) --- */
   .char-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -710,10 +665,6 @@
   .char-modal-backdrop.open {
     display: flex;
   }
-  @keyframes fadeInBackdrop {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
   .char-modal {
     background: #ffffff;
     border-radius: 16px;
@@ -724,10 +675,6 @@
     box-shadow: 0 24px 50px rgba(15, 23, 42, 0.32);
     border: 1px solid #e2e8f0;
     animation: modalSlideUp 0.18s ease-out;
-  }
-  @keyframes modalSlideUp {
-    from { opacity: 0; transform: translateY(14px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   .char-modal-header {
     background: linear-gradient(135deg, #991b1b 0%, #dc2626 65%, #b45309 100%);
@@ -790,11 +737,6 @@
     grid-template-columns: 225px 1fr;
     gap: 1.1rem;
     align-items: stretch;
-  }
-  @media (max-width: 600px) {
-    .char-top-grid {
-      grid-template-columns: 1fr;
-    }
   }
   .stroke-panel {
     background: #fffbeb;
@@ -899,6 +841,53 @@
     border-radius: 4px;
   }
 
+  /* ============================================================
+     4. UTILITAIRES (états interactifs & animations)
+     ============================================================ */
+
+  /* Mode rappel actif : flou pinyin / traduction (fiche + histoire) */
+  body.hide-pinyin .pinyin,
+  body.hide-meaning .meaning, body.hide-meaning .meaning-en, body.hide-meaning .mnemonic,
+  .story-section.blur-story-py .story-py,
+  .story-section.blur-story-fr .story-fr { filter: blur(5px); user-select: none; cursor: pointer; }
+  body.hide-pinyin .pinyin:hover,
+  body.hide-meaning .meaning:hover, body.hide-meaning .meaning-en:hover, body.hide-meaning .mnemonic:hover,
+  .story-section.blur-story-py .story-py:hover,
+  .story-section.blur-story-fr .story-fr:hover { filter: none; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(4px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeInBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ============================================================
+     5. RESPONSIVE
+     ============================================================ */
+  @media (max-width: 960px) {
+    .schemas-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .char-top-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    .toolbar, .check-learned { display: none !important; }
+    .word-card { break-inside: avoid; }
+    body { background: white; }
+  }
 </style>
 </head>
 <body>
